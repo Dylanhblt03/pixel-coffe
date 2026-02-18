@@ -1,0 +1,14 @@
+@use '../../../variables';
+
+
+.color {
+  background-color: variables.$bleu; 
+  width: 100%;
+}
+
+.texte {
+  color: variables.$texte-blanc; 
+  font-size: 15px; 
+  opacity: 0.8; 
+  font-family: sans-serif;
+}

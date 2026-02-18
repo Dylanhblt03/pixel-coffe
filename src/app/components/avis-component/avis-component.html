@@ -1,0 +1,36 @@
+<div class="avis py-5">
+  <div class="container position-relative">
+    <h2 class="text-center mb-5 fw-bold titre">Avis des Clients</h2>
+
+    <img src="fleche.png" class="btn-slider btnPrev" (click)="slidePrev()" alt="Précédent" />
+    <img src="fleche.png" class="btn-slider btnNext" (click)="slideNext()" alt="Suivant" />
+
+    <swiper-container
+      #monSlider
+      slides-per-view="1"
+      autoplay-delay="3000"
+      loop="true"
+      breakpoints='{"768": {"slidesPerView": 2}, "1024": {"slidesPerView": 3}}'
+      class="review"
+    >
+      @for (review of avisList(); track review.id) {
+        <swiper-slide>
+          <div class="carte p-4 m-3 shadow-sm rounded-4 text-center border-0">
+            <div class="etoiles mb-3">
+              @for (star of [].constructor(review.rating); track $index) {
+                ★
+              }
+            </div>
+
+            <p class="text-muted fst-italic mb-4 taille">"{{ review.content }}"</p>
+
+            <div class="author-info">
+              <h6 class="fw-bold mb-0 nom">{{ review.author }}</h6>
+              <small class="text-secondary">{{ review.created_at | date: 'dd/MM/yyyy' }}</small>
+            </div>
+          </div>
+        </swiper-slide>
+      }
+    </swiper-container>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+<div id="contact">
+  <div id="divContact" class="py-5 my-5">
+    <div class="container" style="max-width: 800px">
+      @if (isSubmitted()) {
+        <div class="text-center py-5">
+          <h3 class="text-success fw-bold">Message bien envoyé !</h3>
+          <p>Merci, nous reviendrons vers vous rapidement.</p>
+        </div>
+      }
+
+      @if (!isSubmitted()) {
+        @if (dataArticle(); as article) {
+          <div class="text-center mb-5">
+            <h2 class="fw-bold">{{ article.titre }}</h2>
+            <p class="text-muted">{{ article.contenu }}</p>
+          </div>
+        }
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="row g-3">
+          <div class="col-md-6">
+            <input
+              type="text"
+              formControlName="first_name"
+              class="form-control rounded-4"
+              placeholder="Prénom"
+            />
+            @if (contactForm.get('first_name')?.invalid && contactForm.get('first_name')?.touched) {
+              <small class="text-danger d-block">Minimum 3 caractères requis.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <input
+              type="text"
+              formControlName="last_name"
+              class="form-control rounded-4"
+              placeholder="Nom"
+            />
+            @if (contactForm.get('last_name')?.invalid && contactForm.get('last_name')?.touched) {
+              <small class="text-danger d-block">Minimum 3 caractères requis.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <input
+              type="email"
+              formControlName="email"
+              class="form-control rounded-4"
+              placeholder="Email"
+            />
+            @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+              <small class="text-danger d-block">Email invalide.</small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <input
+              type="text"
+              formControlName="company"
+              class="form-control rounded-4"
+              placeholder="Entreprise"
+            />
+          </div>
+
+          <div class="col-12">
+            <textarea
+              formControlName="message"
+              class="form-control rounded-4"
+              rows="5"
+              placeholder="Votre message"
+            ></textarea>
+            @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+              <small class="text-danger d-block">Minimum 5 caractères requis.</small>
+            }
+          </div>
+
+          <div class="col-12 text-center mt-4">
+            <button
+              type="submit"
+              [disabled]="contactForm.invalid"
+              class="btn boutton w-100 py-3 rounded-4 text-white fw-bold"
+            >
+              Envoyer le message
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>

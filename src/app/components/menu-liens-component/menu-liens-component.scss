@@ -1,0 +1,26 @@
+@use '../../../variables' as var;
+
+.color {
+  background-color: var.$marron-menu;
+  min-height: 60px; 
+  display: flex;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  z-index: 1000;
+}
+
+.liens {
+  transition: color 0.3s;
+  
+  &:hover {
+    color: #f1c40f !important; 
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    text-align: center;
+    background-color: var.$marron-menu;
+    padding: 1rem 0;
+  }
+}

@@ -1,0 +1,19 @@
+@use '../../../variables';
+
+#divCarte {
+  background-color: variables.$marron;
+  h2 {
+    color: variables.$texte-blanc;
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+  .card {
+    overflow: hidden;
+    .divInfos {
+      background-color: variables.$texte-blanc;
+      h3 {
+        color: #333;
+      }
+    }
+  }
+}

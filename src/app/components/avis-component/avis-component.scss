@@ -1,0 +1,73 @@
+@use '../../../variables';
+
+.avis {
+  background-color: rgb(241, 241, 241);
+}
+
+.container {
+  position: relative;
+  padding: 0 60px;
+}
+
+.review {
+  --swiper-pagination-color: #{variables.$marron};
+  padding-bottom: 3rem;
+}
+
+.carte {
+  background: #ffffff;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  .etoiles {
+    color: #f1c40f;
+    font-size: 1.2rem;
+  }
+
+  .taille {
+    line-height: 1.6;
+  }
+
+  .nom {
+    color: variables.$marron;
+  }
+}
+
+.btn-slider {
+  position: absolute;
+  top: 60%;
+  width: 45px;
+  height: auto;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+
+  &:active {
+    transform: translateY(-50%) scale(0.9);
+  }
+}
+
+.btnPrev {
+  left: 0;
+  transform: translateY(-50%) scaleX(-1);
+  
+  &:hover {
+    transform: translateY(-50%) scaleX(-1) scale(1.1);
+  }
+}
+
+.btnNext {
+  right: 0;
+  transform: translateY(-50%);
+
+  &:hover {
+    transform: translateY(-50%) scale(1.1);
+  }
+}

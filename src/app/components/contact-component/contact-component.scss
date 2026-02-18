@@ -1,0 +1,29 @@
+@use '../../../variables';
+
+.boutton {
+  background-color: variables.$marron; 
+  border: none;
+  color: variables.$texte-blanc;
+  padding: 10px 20px;
+
+  &:disabled {
+    background-color: #a39081; 
+    cursor: not-allowed;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :host {
+    display: block;
+    text-align: center;
+  }
+  .boutton {
+    display: inline-block; 
+    margin: 0 auto;
+  }
+  h2, p, label {
+    text-align: center;
+    display: block;
+    width: 100%;
+  }
+}

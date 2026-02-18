@@ -1,0 +1,62 @@
+@use '../../../variables';
+
+#divHeader {
+    height: 90vh;
+    background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1440&q=70');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .card {
+        background-color: variables.$texte-noir;
+        color: variables.$texte-blanc;
+        border: none;
+        padding: 30px; 
+        width: 90%;   
+
+        h2 {
+            font-size: 28px; 
+            font-weight: 600;
+        }
+
+        small {
+            font-size: 14px;
+        }
+
+        .btnVoirCarte {
+            color: variables.$texte-blanc;
+            background-color: variables.$marron;
+            font-size: 14px;
+            padding: 10px 25px;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    #divHeader {
+        .card {
+            width: 60%; 
+            padding: 50px;
+
+            h2 {
+                font-size: 40px;
+            }
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    #divHeader {
+        .card {
+            width: 50%; 
+
+            h2 {
+                font-size: 50px;
+            }
+        }
+    }
+}
